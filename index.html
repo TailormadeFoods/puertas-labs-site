@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puertas Labs</title>
+<meta name="claude:search" content="The Puertas Labs landing page: the parent company behind Orveil and Plum, one operating platform for hospitality. Deep sage page with paper and ochre, Playfair Display headings, an animated doorway logo whose loading ring sweeps to 85 percent while pixel blocks assemble, brand cards for Orveil and Plum in their own palettes, a platform capability grid, the company story, and a contact section.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Rubik:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=Bricolage+Grotesque:wght@500;600;700&display=swap">
+<style>
+/* Plan: sage ground, ochre keystone moments, paper daylight band; each child brand speaks in its own palette */
+:root{
+  --sage:#4C5440; --sage2:#454D3B; --line:#5E6752; --ink:#F1EBDC; --body:#D6D2BF; --muted:#A9A694;
+  --ochre:#D9A441; --gold-text:#EFCE7D; --paper:#F4EFE6; --paper-ink:#26211A; --paper-body:#554E41; --bronze:#8A621E;
+  --orveil:#00402B; --orveil-gold:#C8B07A; --orveil-cream:#F2EBDA; --plum-cream:#FBF6ED; --plum:#5A2A5E;
+  --display:'Playfair Display',Georgia,serif; --sans:'Rubik',Trebuchet MS,sans-serif;
+}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--sage);color:var(--ink);font-family:var(--sans);line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+.nav{max-width:1100px;margin:0 auto;padding:20px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.navbrand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.14em}
+.navbrand svg{display:block}
+.navlinks{display:flex;gap:26px;flex-wrap:wrap}
+.navlinks a{color:var(--body);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
+.navlinks a:hover{color:var(--gold-text)}
+@media (max-width:560px){.navlinks{display:none}}
+</style>
+<nav class="nav">
+  <a class="navbrand" href="#top">
+    <svg width="34" height="34" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#D9A441" stroke-width="16" stroke-linecap="round" stroke-dasharray="908 1069" transform="rotate(250 200 200)"/>
+      <rect x="150" y="150" width="100" height="100" rx="10" fill="#F1EBDC"/>
+      <rect x="190" y="96" width="44" height="44" rx="6" fill="#D9A441"/>
+    </svg>
+    PUERTAS LABS
+  </a>
+  <div class="navlinks">
+    <a href="#brands">Brands</a>
+    <a href="#platform">Platform</a>
+    <a href="#story">Story</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{max-width:1100px;margin:0 auto;padding:40px 16px 84px;text-align:center}
+.mark{width:min(260px,60vw);height:auto;display:block;margin:0 auto}
+.mark .px,.mark .door,.mark .key{transform-box:fill-box;transform-origin:center}
+.ring-base{stroke:#6A7259;opacity:0}
+.ring-arc{stroke:var(--ochre)}
+.hero h1{font-size:clamp(36px,5.5vw,60px);line-height:1.12;margin:26px auto 0;max-width:17ch}
+.hero .sub{color:var(--body);font-size:clamp(17px,2.2vw,20px);max-width:56ch;margin:16px auto 0}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{font:600 16px var(--sans);text-decoration:none;border-radius:999px;padding:13px 28px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:transform .25s cubic-bezier(.2,.6,.2,1),box-shadow .25s,background .25s,color .25s,border-color .25s}
+.btn:focus-visible{outline:3px solid var(--gold-text);outline-offset:2px}
+.btn-solid{background:var(--ink);color:var(--sage);border:1.5px solid var(--ink)}
+.btn-solid:hover{background:var(--ochre);border-color:var(--ochre);color:var(--paper-ink);transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #7A8168}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+@keyframes sweep{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.35)}60%{opacity:1;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes keydrop{from{opacity:0;transform:translateY(-16px)}55%{opacity:1;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.play .ring-base{animation:fadein .7s ease .15s both}
+.play .ring-arc{stroke-dasharray:908 1069;stroke-dashoffset:908;animation:sweep 1.5s cubic-bezier(.4,0,.2,1) .3s both}
+.play .px{animation:pop .5s cubic-bezier(.2,.7,.3,1.2) both}
+.play .key{animation:keydrop .55s cubic-bezier(.2,.7,.3,1.15) 1.5s both}
+.play .door{animation:rise .6s cubic-bezier(.2,.6,.2,1) 1.7s both}
+.play h1{animation:rise .65s cubic-bezier(.2,.6,.2,1) 1.95s both}
+.play .sub{animation:rise .65s cubic-bezier(.2,.6,.2,1) 2.08s both}
+.play .cta-row{animation:rise .65s cubic-bezier(.2,.6,.2,1) 2.2s both}
+</style>
+<header class="hero play" id="top">
+  <svg class="mark" viewBox="0 0 400 400" role="img" aria-label="Puertas Labs mark: an arched double door built of pixel blocks with an ochre keystone, enclosed by a loading ring">
+    <circle class="ring-base" cx="200" cy="200" r="170" fill="none" stroke-width="2.5"/>
+    <circle class="ring-arc" cx="200" cy="200" r="170" fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(250 200 200)"/>
+    <rect class="px" style="animation-delay:.50s" x="128" y="278" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.56s" x="252" y="278" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.62s" x="128" y="252" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.68s" x="252" y="252" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.74s" x="128" y="226" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.80s" x="252" y="226" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.86s" x="128" y="200" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:.92s" x="252" y="200" width="20" height="20" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:1.00s" x="118" y="171" width="18" height="18" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:1.06s" x="264" y="171" width="18" height="18" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:1.14s" x="136" y="146" width="18" height="18" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:1.20s" x="246" y="146" width="18" height="18" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:1.28s" x="161" y="129" width="18" height="18" rx="2" fill="#F1EBDC"/>
+    <rect class="px" style="animation-delay:1.34s" x="221" y="129" width="18" height="18" rx="2" fill="#F1EBDC"/>
+    <rect class="key" x="190" y="117" width="20" height="20" rx="2" fill="#D9A441"/>
+    <g class="door" fill="#F1EBDC">
+      <rect x="196.5" y="168" width="7" height="136" rx="3"/>
+      <circle cx="183" cy="248" r="5"/>
+      <circle cx="217" cy="248" r="5"/>
+      <rect x="118" y="304" width="164" height="13" rx="6"/>
+    </g>
+  </svg>
+  <h1>Every operation deserves an open door.</h1>
+  <p class="sub">Puertas Labs is the company behind Orveil and Plum — one operating platform for hospitality, from private residences to commercial kitchens.</p>
+  <div class="cta-row">
+    <a class="btn btn-solid" href="#brands">Meet the brands <span class="arr">→</span></a>
+    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<!-- ============ BRANDS ============ -->
+<style>
+.band{max-width:1100px;margin:0 auto;padding:72px 16px}
+.eyebrow{font:600 13px var(--sans);letter-spacing:.3em;color:var(--gold-text);margin:0 0 14px}
+.band h2{font-size:clamp(28px,4vw,44px);margin-bottom:10px}
+.band .lede{color:var(--body);max-width:60ch;margin:0 0 40px}
+.brandgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.bcard{border-radius:18px;padding:44px 40px;transition:transform .3s cubic-bezier(.2,.6,.2,1),box-shadow .3s}
+.bcard:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.bcard .tag{font:600 13px var(--sans);letter-spacing:.3em;margin:0 0 18px}
+.bcard p{font-size:17px;margin:14px 0 0}
+.orveilcard{background:var(--orveil);border:1px solid #9A8657}
+.orveilcard .wd{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:42px;letter-spacing:.2em;color:var(--orveil-cream);margin:0}
+.orveilcard .tag{color:var(--orveil-gold)}
+.orveilcard p{color:#BFD8D5}
+.plumcard{background:var(--plum-cream);border:1px solid #E0D5C2}
+.plumcard .wd{font-family:'Bricolage Grotesque',Trebuchet MS,sans-serif;font-weight:600;font-size:42px;color:var(--plum);margin:0}
+.plumcard .tag{color:var(--bronze)}
+.plumcard p{color:var(--paper-body)}
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.6,.2,1)}
+.reveal.pre{opacity:0;transform:translateY(26px)}
+</style>
+<section class="band" id="brands">
+  <p class="eyebrow">TWO BRANDS, ONE PLATFORM</p>
+  <h2>The same engine, two front doors.</h2>
+  <p class="lede">Orveil and Plum run on one codebase — each dressed for the room it serves.</p>
+  <div class="brandgrid">
+    <div class="bcard orveilcard reveal">
+      <p class="tag">RESIDENTIAL</p>
+      <p class="wd">ORVEIL</p>
+      <p>The operating system for private residences and estates — service, staffing, and household management under one roof, branded to each residence.</p>
+    </div>
+    <div class="bcard plumcard reveal">
+      <p class="tag">COMMERCIAL</p>
+      <p class="wd">Plum</p>
+      <p>Back-of-house software for caterers and private-chef businesses — menus, costing, production, staffing, and billing in one system.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM ============ -->
+<style>
+.platgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.plat{background:var(--sage2);border:1px solid var(--line);border-radius:14px;padding:24px 24px;transition:transform .3s cubic-bezier(.2,.6,.2,1),border-color .3s}
+.plat:hover{transform:translateY(-3px);border-color:#8A9077}
+.plat h3{font-family:var(--sans);font-weight:600;font-size:17px;display:flex;align-items:center;gap:11px;margin:0 0 7px}
+.plat p{color:var(--body);font-size:15px;margin:0}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--ochre);flex:0 0 auto}
+</style>
+<section class="band" id="platform" style="padding-top:0">
+  <p class="eyebrow">THE PLATFORM</p>
+  <h2>Everything behind the door.</h2>
+  <p class="lede">Built and run in production every day — not a roadmap.</p>
+  <div class="platgrid">
+    <div class="plat reveal"><h3><span class="dot"></span>Clients &amp; residences</h3><p>CRM, households, sub-accounts, preferences, and restrictions.</p></div>
+    <div class="plat reveal"><h3><span class="dot"></span>Menus &amp; recipes</h3><p>Recipe library, costing, allergens, menu drafting and approval.</p></div>
+    <div class="plat reveal"><h3><span class="dot"></span>Staffing &amp; events</h3><p>Scheduling, event staffing, and service management.</p></div>
+    <div class="plat reveal"><h3><span class="dot"></span>Production &amp; inventory</h3><p>Production lists, purchase orders, labels, and stock.</p></div>
+    <div class="plat reveal"><h3><span class="dot"></span>Expenses &amp; invoicing</h3><p>Spend tracking, receipts, invoices, and payments.</p></div>
+    <div class="plat reveal"><h3><span class="dot"></span>Client mobile app</h3><p>Meal plans, reviews, and notifications in each brand's colors.</p></div>
+  </div>
+</section>
+
+<!-- ============ STORY (paper band) ============ -->
+<style>
+.paperband{background:var(--paper);color:var(--paper-ink)}
+.paperband .inner{max-width:1100px;margin:0 auto;padding:76px 16px;display:flex;align-items:center;gap:52px;flex-wrap:wrap}
+.paperband h2{color:var(--paper-ink);font-size:clamp(28px,4vw,44px)}
+.paperband p{color:var(--paper-body)}
+.paperband .eyebrow{color:var(--bronze)}
+.paperband .txt{flex:1 1 360px}
+.papermark{width:180px;flex:0 0 auto;margin:0 auto}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.papermark .spin{transform-box:fill-box;transform-origin:center;animation:slowspin 28s linear infinite}
+</style>
+<section class="paperband" id="story">
+  <div class="inner">
+    <svg class="papermark reveal" viewBox="0 0 400 400" role="img" aria-label="Puertas Labs mark in the paper palette, its ring turning slowly">
+      <g class="spin">
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#C9C2B2" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#D9A441" stroke-width="7" stroke-linecap="round" stroke-dasharray="908 1069" transform="rotate(250 200 200)"/>
+      </g>
+      <g fill="#26211A">
+        <rect x="128" y="278" width="20" height="20" rx="2"/><rect x="252" y="278" width="20" height="20" rx="2"/>
+        <rect x="128" y="252" width="20" height="20" rx="2"/><rect x="252" y="252" width="20" height="20" rx="2"/>
+        <rect x="128" y="226" width="20" height="20" rx="2"/><rect x="252" y="226" width="20" height="20" rx="2"/>
+        <rect x="128" y="200" width="20" height="20" rx="2"/><rect x="252" y="200" width="20" height="20" rx="2"/>
+        <rect x="118" y="171" width="18" height="18" rx="2"/><rect x="264" y="171" width="18" height="18" rx="2"/>
+        <rect x="136" y="146" width="18" height="18" rx="2"/><rect x="246" y="146" width="18" height="18" rx="2"/>
+        <rect x="161" y="129" width="18" height="18" rx="2"/><rect x="221" y="129" width="18" height="18" rx="2"/>
+        <rect x="196.5" y="168" width="7" height="136" rx="3"/>
+        <circle cx="183" cy="248" r="5"/><circle cx="217" cy="248" r="5"/>
+        <rect x="118" y="304" width="164" height="13" rx="6"/>
+      </g>
+      <rect x="190" y="117" width="20" height="20" rx="2" fill="#D9A441"/>
+    </svg>
+    <div class="txt">
+      <p class="eyebrow">THE STORY</p>
+      <h2 class="reveal">Built inside a working kitchen, not a boardroom.</h2>
+      <p class="reveal" style="margin:14px 0 0">Puertas Labs began in a New York private-chef and catering operation that needed software no one made. The founder — a chef — built it himself, ran his own business on it every day, and then opened the door. That operation is now the platform's first commercial customer, and every feature still earns its place in real service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{text-align:center}
+.contact .mail{font-family:var(--display);font-size:clamp(22px,3.4vw,32px);color:var(--gold-text);text-decoration:none;border-bottom:2px solid #7A8168;padding-bottom:3px;transition:border-color .25s}
+.contact .mail:hover{border-color:var(--gold-text)}
+.minidoor{display:inline-block;margin:0 0 22px;cursor:pointer;background:none;border:none;padding:0}
+.minidoor svg{display:block}
+.minidoor .panel{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.minidoor:hover .pl,.minidoor:focus-visible .pl{transform:translateX(-7px)}
+.minidoor:hover .pr,.minidoor:focus-visible .pr{transform:translateX(7px)}
+.minidoor .glowbar{opacity:0;transition:opacity .35s}
+.minidoor:hover .glowbar,.minidoor:focus-visible .glowbar{opacity:1}
+.minidoor:focus-visible{outline:3px solid var(--gold-text);outline-offset:3px;border-radius:8px}
+.contact .note{color:var(--muted);font-size:15px;margin-top:14px}
+</style>
+<section class="band contact" id="contact">
+  <p class="eyebrow" style="letter-spacing:.3em">CONTACT</p>
+  <h2 class="reveal">The door is open.</h2>
+  <p class="lede reveal" style="margin:10px auto 26px;max-width:46ch">Partnerships, residences, commercial operators, and press.</p>
+  <button class="minidoor reveal" type="button" aria-label="Decorative door that parts on hover">
+    <svg width="132" height="92" viewBox="0 0 120 84">
+      <rect class="glowbar" x="54" y="8" width="12" height="62" rx="3" fill="#D9A441"/>
+      <g class="panel pl"><rect x="22" y="8" width="36" height="62" rx="4" fill="#F1EBDC"/><circle cx="52" cy="42" r="3.4" fill="#4C5440"/></g>
+      <g class="panel pr"><rect x="62" y="8" width="36" height="62" rx="4" fill="#F1EBDC"/><circle cx="68" cy="42" r="3.4" fill="#4C5440"/></g>
+      <rect x="12" y="70" width="96" height="8" rx="4" fill="#F1EBDC"/>
+    </svg>
+  </button>
+  <p class="reveal"><a class="mail" href="mailto:hello@puertaslabs.com">hello@puertaslabs.com</a></p>
+  <p class="note">hello@puertaslabs.com — if the link doesn't open your mail app, the address is right there.</p>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .inner{max-width:1100px;margin:0 auto;padding:26px 16px 34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+</style>
+<footer>
+  <div class="inner">
+    <span>© 2026 Puertas Labs, Inc.</span>
+    <span>Orveil · Plum</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!reduced && 'IntersectionObserver' in window){
+    els.forEach(function(el){ if (el.getBoundingClientRect().top > innerHeight) el.classList.add('pre'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.remove('pre'); io.unobserve(en.target); }
+      });
+    }, {threshold:.18});
+    els.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
