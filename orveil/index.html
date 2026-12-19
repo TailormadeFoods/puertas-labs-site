@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orveil — the residence app</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+<style>
+/* Plan: the real client app, five genuine screens, quiet interactions; Orveil brand chrome around it */
+:root{
+  --green:#00402B; --green2:#0A5038; --panel:#0C4A34; --pline:#1E5B44;
+  --gold:#C8B07A; --cream:#F2EBDA; --body:#C3D8CE; --muted:#8FAE9F;
+  --app-primary:#006039; --tint:#D9E7E1; --tint2:#E6EFEB; --app-border:#E5E7EB; --app-ink:#1F2937; --app-gray:#6B7280; --warn:#9A5B13; --warnt:#FDF3E7;
+  --display:'Cormorant Garamond',Georgia,serif; --sans:'Rubik',Trebuchet MS,sans-serif; --app:'Inter',Arial,sans-serif;
+}
+html{color-scheme:dark}
+body{margin:0;background:var(--green);color:var(--cream);font-family:var(--sans);line-height:1.55}
+h1,h3{font-family:var(--display);font-weight:600;margin:0;color:var(--cream);text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 16px 64px}
+.brandbar{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:30px}
+.wm{font-family:var(--display);font-weight:600;letter-spacing:.24em;font-size:24px}
+.wm b{color:var(--gold);font-weight:600}
+.demotag{font-size:14px;color:var(--muted)}
+.cols{display:flex;gap:54px;align-items:flex-start;flex-wrap:wrap}
+.phonecol{flex:0 1 410px;margin:0 auto}
+.txtcol{flex:1 1 380px;max-width:560px}
+.eyebrow{font:600 13px var(--sans);letter-spacing:.3em;color:var(--gold);margin:0 0 12px}
+.txtcol h1{font-size:clamp(34px,4.5vw,50px);line-height:1.12}
+.txtcol>p{color:var(--body);font-size:17px}
+.feat{display:flex;gap:14px;margin-top:20px}
+.feat .n{font-family:var(--display);font-size:24px;color:var(--gold);line-height:1.3;flex:0 0 24px}
+.feat p{margin:0;color:var(--body);font-size:15.5px}
+.feat b{color:var(--cream);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:28px}
+/* phone */
+.phone{width:min(384px,94vw);border:1.5px solid #2A6650;border-radius:46px;background:#063524;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:14px;box-sizing:border-box;margin:0 auto}
+.screen{background:#fff;border-radius:34px;min-height:680px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;font-family:var(--app);color:var(--app-ink)}
+.brandband{background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:16px 18px 14px}
+.brandband .bn{font-family:var(--display);letter-spacing:.2em;font-size:16px;color:var(--gold)}
+.brandband .burger{font-size:20px;color:var(--cream)}
+.appnav{display:flex;border-bottom:1px solid var(--app-border)}
+.appnav button{flex:1;font:600 11.5px var(--app);color:var(--app-gray);background:none;border:none;padding:11px 2px;cursor:pointer;border-bottom:2.5px solid transparent}
+.appnav button.on{color:var(--app-primary);border-bottom-color:var(--app-primary)}
+.appbody{padding:15px 15px 20px;display:none;flex-direction:column;gap:12px;flex:1}
+.appbody.on{display:flex}
+.hubpill{align-self:flex-start;font:600 12.5px var(--app);color:var(--app-primary);background:var(--tint);border-radius:999px;padding:6px 14px}
+.acard{border:1px solid var(--app-border);border-radius:16px;padding:14px 15px;background:#fff}
+.alabel{font:600 11px var(--app);letter-spacing:.14em;color:var(--app-gray);margin:0 0 9px}
+.dishline{font:500 14px var(--app);margin:0 0 5px}
+.pill{display:inline-block;font:600 13px var(--app);color:var(--app-primary);border:1.5px solid var(--app-primary);border-radius:999px;padding:8px 16px;background:none;cursor:pointer;transition:background .2s;margin:10px 8px 0 0}
+.pill:hover{background:var(--tint2)}
+.pill.ghost{color:var(--app-gray);border-color:var(--app-border)}
+.okband{background:var(--tint);color:var(--app-primary);font:600 12.5px var(--app);border-radius:10px;padding:10px 12px;margin-top:10px}
+.warnband{background:var(--warnt);color:var(--warn);font:600 12.5px var(--app);border-radius:10px;padding:10px 12px;margin-top:10px}
+.svcrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.svcrow:last-child{margin-bottom:0}
+.svcrow .k{font:500 13px var(--app);color:var(--app-gray)}
+.svcrow .v{font:600 13.5px var(--app)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--app-border);background:#fff;font-size:17px;cursor:pointer}
+.stepper button:hover{border-color:var(--app-primary)}
+.stepper .gn{font:700 17px var(--app);min-width:20px;text-align:center}
+.toast{font:500 12px var(--app);color:var(--app-primary);min-height:15px;margin:6px 0 0;opacity:0;transition:opacity .5s}
+.toast.show{opacity:1}
+.tiles{display:flex;gap:11px}
+.tile{flex:1;border:1px solid var(--app-border);border-radius:16px;padding:12px 13px}
+.tile .tl{font:600 10.5px var(--app);letter-spacing:.12em;color:var(--app-gray);margin:0 0 5px}
+.tile .tv{font:700 16px var(--app);margin:0}
+.tile .ts{font:500 11.5px var(--app);color:var(--app-gray);margin:3px 0 0}
+.field{margin-bottom:10px}
+.field label{display:block;font:600 11px var(--app);letter-spacing:.1em;color:var(--app-gray);margin-bottom:5px}
+.field .fval{font:500 13.5px var(--app);border:1px solid var(--app-border);border-radius:10px;padding:10px 12px;background:#fff}
+.segrow{display:flex;gap:7px;flex-wrap:wrap}
+.segopt{font:600 12px var(--app);color:var(--app-gray);border:1.5px solid var(--app-border);border-radius:999px;padding:7px 13px;background:#fff;cursor:pointer}
+.segopt.on{color:var(--app-primary);border-color:var(--app-primary);background:var(--tint2)}
+textarea{width:100%;box-sizing:border-box;font:400 13px var(--app);border:1px solid var(--app-border);border-radius:10px;padding:10px 12px;min-height:64px;resize:vertical;color:var(--app-ink)}
+.macros{display:flex;gap:11px}
+.macro{flex:1;text-align:center}
+.macro .mv{font:700 15px var(--app);margin:0}
+.macro .ml{font:600 10px var(--app);letter-spacing:.1em;color:var(--app-gray);margin:2px 0 6px}
+.mtrack{height:7px;background:#EFF1F3;border-radius:5px;overflow:hidden}
+.mtrack div{height:100%;background:var(--app-primary);border-radius:5px}
+.planrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #F3F4F6;font:500 13px var(--app)}
+.planrow span:first-child{color:var(--app-gray);font-weight:600;white-space:nowrap}
+.planrow:last-child{border-bottom:none}
+.autochip{font:600 10.5px var(--app);color:var(--app-primary);background:var(--tint);border-radius:5px;padding:3px 8px;margin-left:8px;vertical-align:1px}
+/* veil */
+.veilhead{text-align:center;margin:34px 0 0}
+.veilhead p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.veilgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:20px}
+.vcard{background:#fff;border-radius:14px;padding:0 0 12px;overflow:hidden;color:#26211A;font-family:var(--app)}
+.vhead{background:#1F2937;color:#fff;font:700 12px var(--app);letter-spacing:.12em;padding:10px 16px}
+.vbar{font:700 11.5px var(--app);letter-spacing:.1em;color:#fff;background:#8A5B9E;padding:7px 16px}
+.vbar.staff{background:#2E6B4F}.vbar.po{background:#A8762B}
+.vrow{display:flex;justify-content:space-between;gap:10px;font:500 13px var(--app);color:#374151;padding:7px 16px;border-bottom:1px solid #F0EDE6}
+.vrow b{font-variant-numeric:tabular-nums;font-weight:700;color:#111827}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><span class="wm">ORV<b>EIL</b></span><span class="demotag">Product tour · the client app, as a sample household carries it</span></div>
+  <div class="cols">
+    <div class="phonecol">
+      <div class="phone"><div class="screen">
+        <div class="brandband"><span class="bn">ASHFORD RESIDENCE</span><span class="burger">≡</span></div>
+        <div class="appnav">
+          <button class="on" data-s="home" type="button">Home</button>
+          <button data-s="request" type="button">Request</button>
+          <button data-s="menu" type="button">Menu</button>
+          <button data-s="plan" type="button">Plan</button>
+          <button data-s="billing" type="button">Billing</button>
+        </div>
+
+        <div class="appbody on" id="sc-home">
+          <span class="hubpill">Day 1 of 1 · Dinner service</span>
+          <div class="acard">
+            <p class="alabel">TONIGHT · 7:30 PM</p>
+            <p class="dishline">Dover sole, brown butter</p>
+            <p class="dishline">Winter chicories, aged sherry</p>
+            <p class="dishline">Pommes purée · Citrus vacherin</p>
+            <div class="svcrow" style="margin-top:10px"><span class="k">Chef arrives</span><span class="v">4:30 PM</span></div>
+          </div>
+          <div class="acard">
+            <p class="alabel">SERVICE DETAILS</p>
+            <div class="svcrow"><span class="k">Guests</span>
+              <div class="stepper"><button id="minus" type="button" aria-label="Fewer guests">−</button><span class="gn" id="gn">6</span><button id="plus" type="button" aria-label="More guests">+</button></div>
+            </div>
+            <p class="toast" id="toast">Kitchen adjusted — production and the purchase order rescaled.</p>
+          </div>
+          <div class="tiles">
+            <div class="tile"><p class="tl">PANTRY</p><p class="tv">Stocked</p><p class="ts">Next delivery Fri</p></div>
+            <div class="tile"><p class="tl">GROCERY SPEND</p><p class="tv">$612</p><p class="ts">This week</p></div>
+          </div>
+        </div>
+
+        <div class="appbody" id="sc-request">
+          <div class="acard">
+            <p class="alabel">REQUEST A SERVICE</p>
+            <div class="field"><label>SERVICE STYLE</label>
+              <div class="segrow"><button class="segopt on" type="button">In Home</button><button class="segopt" type="button">Private Dining</button><button class="segopt" type="button">Drop Off</button></div>
+            </div>
+            <div class="field"><label>DATE</label><div class="fval">Saturday, December 26</div></div>
+            <div class="field"><label>GUESTS</label><div class="fval">8</div></div>
+            <div class="field"><label>NOTE TO YOUR CHEF TEAM</label><div class="fval" style="color:var(--app-gray)">Anniversary dinner — keep it quiet.</div></div>
+            <button class="pill" id="reqbtn" type="button">Send request</button>
+            <p class="okband" id="reqok" style="display:none">✓ Requested — your chef team confirms today. It will appear under Home once scheduled.</p>
+          </div>
+        </div>
+
+        <div class="appbody" id="sc-menu">
+          <div class="acard" id="menucard">
+            <p class="alabel">SATURDAY MENU — SUBMITTED FOR YOUR APPROVAL</p>
+            <p class="dishline">Charred Spanish octopus</p>
+            <p class="dishline">Dry-aged duck breast, black garlic</p>
+            <p class="dishline">Basque cheesecake, macerated cherries</p>
+            <div id="menuact">
+              <button class="pill" id="approve" type="button">Approve</button>
+              <button class="pill ghost" id="revbtn" type="button">Request changes</button>
+            </div>
+            <div id="revbox" style="display:none;margin-top:10px">
+              <textarea id="revnote" placeholder="e.g. Swap the octopus course — our guest avoids shellfish."></textarea>
+              <button class="pill" id="revsend" type="button">Send to the kitchen</button>
+            </div>
+            <p class="okband" id="menuok" style="display:none">✓ Approved — the kitchen is in production.</p>
+            <p class="warnband" id="revok" style="display:none">✓ Revision requested — a revised menu returns for your approval.</p>
+          </div>
+          <div class="acard">
+            <p class="alabel">ALWAYS REMEMBERED</p>
+            <p class="dishline" style="color:var(--app-gray);font-size:13px">Mrs. Ashford — no shellfish · Friday guest — gluten-free. Every menu is checked against the household before it reaches you.</p>
+          </div>
+        </div>
+
+        <div class="appbody" id="sc-plan">
+          <div class="acard">
+            <p class="alabel">THIS WEEK</p>
+            <div class="planrow"><span>Mon</span><span>Roast chicken, winter vegetables</span></div>
+            <div class="planrow"><span>Tue</span><span>Branzino, fennel + citrus</span></div>
+            <div class="planrow"><span>Wed</span><span>Short rib, pommes purée</span></div>
+            <div class="planrow"><span>Thu</span><span>Dover sole — tonight</span></div>
+          </div>
+          <div class="acard">
+            <p class="alabel">TODAY’S MACROS</p>
+            <div class="macros">
+              <div class="macro"><p class="mv">142g</p><p class="ml">PROTEIN</p><div class="mtrack"><div style="width:81%"></div></div></div>
+              <div class="macro"><p class="mv">168g</p><p class="ml">CARBS</p><div class="mtrack"><div style="width:64%"></div></div></div>
+              <div class="macro"><p class="mv">61g</p><p class="ml">FAT</p><div class="mtrack"><div style="width:58%"></div></div></div>
+            </div>
+          </div>
+          <div class="acard">
+            <p class="alabel">RATE LAST NIGHT’S DISHES</p>
+            <p class="dishline" style="font-size:13px">Branzino, fennel + citrus &nbsp; ★★★★★</p>
+            <p class="dishline" style="font-size:13px;color:var(--app-gray)">Reviews reach the chef — menus learn the household’s taste.</p>
+          </div>
+        </div>
+
+        <div class="appbody" id="sc-billing">
+          <div class="acard">
+            <p class="alabel">DECEMBER SERVICE <span class="autochip">AUTOPAY ON</span></p>
+            <div class="svcrow"><span class="k">Invoice</span><span class="v">INV-2026-01147</span></div>
+            <div class="svcrow"><span class="k">Amount</span><span class="v">$8,420.00</span></div>
+            <div class="svcrow"><span class="k">Scheduled</span><span class="v">Dec 28</span></div>
+            <div class="svcrow"><span class="k">Method</span><span class="v">•••• 4417</span></div>
+          </div>
+          <div class="acard">
+            <p class="alabel">HOUSEHOLD ACCOUNTS</p>
+            <p class="dishline" style="font-size:13px">Mr. Ashford — principal</p>
+            <p class="dishline" style="font-size:13px">Mrs. Ashford · Guesthouse — sub-accounts</p>
+            <p class="dishline" style="font-size:13px;color:var(--app-gray)">One bill, every residence and member under it.</p>
+          </div>
+        </div>
+      </div></div>
+
+      <div class="veilhead"><h3 style="font-size:24px">Beneath every screen</h3><p>What the household never has to think about — scaled live to the guest count above.</p></div>
+      <div class="veilgrid">
+        <div class="vcard"><div class="vhead">PRODUCTION LIST</div><div class="vbar">DINNER</div>
+          <div class="vrow"><span>Dover sole</span><b><span class="qty" data-per="180">1080</span>g</b></div>
+          <div class="vrow"><span>Pommes purée</span><b><span class="qty" data-per="120">720</span>g</b></div>
+          <div class="vrow"><span>Chicories</span><b><span class="qty" data-per="70">420</span>g</b></div>
+          <div class="vrow"><span>Citrus vacherin</span><b><span class="qty" data-per="1">6</span> ea</b></div>
+        </div>
+        <div class="vcard"><div class="vhead">STAFF SCHEDULE</div><div class="vbar staff">THURSDAY</div>
+          <div class="vrow"><span>Chef — check-in</span><b>4:30 PM</b></div>
+          <div class="vrow"><span>Server — check-in</span><b>6:45 PM</b></div>
+          <div class="vrow"><span>Housekeeping turn</span><b>5:30 PM</b></div>
+        </div>
+        <div class="vcard"><div class="vhead">PURCHASE ORDER</div><div class="vbar po">FRIDAY</div>
+          <div class="vrow"><span>Status</span><b>Drafted</b></div>
+          <div class="vrow"><span>Sole, day-boat</span><b>Confirmed</b></div>
+          <div class="vrow"><span>Adjustments</span><b id="podelta">None needed</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="txtcol">
+      <p class="eyebrow">THE RESIDENCE APP</p>
+      <h1>Serenity, kept.</h1>
+      <p style="margin-top:12px">Branded to the household, carried by the principal. Flip through the five screens — each one is a real workflow in the platform.</p>
+      <div class="feat"><span class="n">I</span><p><b>Home.</b> Tonight’s service, chef arrival, pantry and grocery spend — and guest count the principal can change, with the kitchen rescaling silently.</p></div>
+      <div class="feat"><span class="n">II</span><p><b>Request.</b> A new service — style, date, party, a note — sent straight to the chef team’s event board.</p></div>
+      <div class="feat"><span class="n">III</span><p><b>Menu.</b> Approve, or request changes with a note. Revisions round-trip until it’s right; every menu is pre-checked against the household’s restrictions.</p></div>
+      <div class="feat"><span class="n">IV</span><p><b>Plan &amp; Billing.</b> The week’s meals, daily macros, dish ratings — and one autopay invoice covering every member and residence.</p></div>
+      <p class="note">Sample household and data, for demonstration. Each residence runs its own branded Orveil app.</p>
+      <p class="note"><a href="/" style="color:#C8B07A;text-decoration:none">← Puertas Labs</a></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var guests=6, tmr=null, $=function(i){return document.getElementById(i);};
+  document.querySelectorAll('.appnav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.appnav button').forEach(function(x){x.classList.toggle('on',x===b);});
+      document.querySelectorAll('.appbody').forEach(function(p){p.classList.toggle('on',p.id==='sc-'+b.dataset.s);});
+    });
+  });
+  function renderQty(){
+    $('gn').textContent=guests;
+    document.querySelectorAll('.qty').forEach(function(el){ el.textContent=(+el.dataset.per)*guests; });
+    $('podelta').textContent = guests>6 ? '+'+(guests-6)+' portions sole added' : guests<6 ? (6-guests)+' portions released' : 'None needed';
+  }
+  function bump(d){ guests=Math.min(14,Math.max(2,guests+d)); renderQty();
+    $('toast').classList.add('show'); clearTimeout(tmr); tmr=setTimeout(function(){$('toast').classList.remove('show');},2600); }
+  $('plus').addEventListener('click',function(){bump(1);});
+  $('minus').addEventListener('click',function(){bump(-1);});
+  document.querySelectorAll('.segrow .segopt').forEach(function(b){
+    b.addEventListener('click',function(){ b.parentNode.querySelectorAll('.segopt').forEach(function(x){x.classList.toggle('on',x===b);}); });
+  });
+  $('reqbtn').addEventListener('click',function(){ $('reqbtn').style.display='none'; $('reqok').style.display='block'; });
+  $('approve').addEventListener('click',function(){ $('menuact').style.display='none'; $('revbox').style.display='none'; $('revok').style.display='none'; $('menuok').style.display='block'; });
+  $('revbtn').addEventListener('click',function(){ $('revbox').style.display='block'; });
+  $('revsend').addEventListener('click',function(){ $('menuact').style.display='none'; $('revbox').style.display='none'; $('revok').style.display='block'; });
+  renderQty();
+})();
+</script>
+</body>
+</html>
